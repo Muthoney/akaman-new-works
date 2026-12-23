@@ -84,12 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Posts to a URL and gives up after 20 seconds instead of hanging.
-    const post = (url, headers, body) => fetch(url, {
+    // Posts to a URL and gives up after a while instead of hanging.
+    const post = (url, headers, body, seconds = 20) => fetch(url, {
         method: 'POST',
         headers: { Accept: 'application/json', ...headers },
         body,
-        signal: AbortSignal.timeout(20000)
+        signal: AbortSignal.timeout(seconds * 1000)
     });
 
     const sendInquiry = async () => {
@@ -109,8 +109,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!response || [404, 405, 501].includes(response.status)) {
             response = await post(
                 `https://formsubmit.co/ajax/${formCode}`,
-                {},
-                new FormData(form)
+                { 'Content-Type': 'application/json' },
+                JSON.stringify({
+                    _subject: `New project inquiry from ${details.name} - Akaman Works`,
+                    _template: 'table',
+                    name: details.name,
+                    email: details.email,
+                    phone: details.phone || 'Not given',
+                    'Service requested': details.projectType,
+                    'Site location or plot size': details.site || 'Not given',
+                    'Project details': details.message || 'Not given'
+                }),
+                45
             );
         }
 
