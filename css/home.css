@@ -1,0 +1,74 @@
+/* AKAMAN WORKS: HOME PAGE */
+
+.still-hero {
+  display: flex;
+  align-items: center;
+  min-height: max(560px, calc(100vh - 83px));
+  padding: 80px 7%;
+  background:
+    linear-gradient(90deg, rgba(10, 8, 7, 0.93) 0%, rgba(10, 8, 7, 0.72) 38%, rgba(10, 8, 7, 0.05) 78%),
+    url("../images/web/zuri-01-garden.webp") 60% 35% / cover;
+}
+
+.still-hero-text { max-width: 600px; }
+.still-hero h1 { margin-bottom: 22px; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.08; text-wrap: balance; }
+.still-hero h1 span { color: var(--color-gold); }
+.still-hero p { max-width: 460px; margin: 0; color: var(--color-cream); font-size: 1.1rem; }
+.still-hero .btn-outline { border-color: var(--color-gold); }
+
+@media (max-width: 700px) {
+  .still-hero {
+    align-items: flex-end;
+    padding: 260px 6% 48px;
+    background:
+      linear-gradient(180deg, rgba(10, 8, 7, 0) 0%, rgba(10, 8, 7, 0.9) 48%, #0a0a0a 100%),
+      url("../images/web/zuri-01-garden.webp") 45% 0 / auto 420px no-repeat #0a0a0a;
+  }
+}
+
+/* Work */
+.home-work { padding: 96px 7%; }
+.home-work h2 { max-width: 16ch; margin-bottom: 36px; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; }
+/* These two columns give the 16:9 and panorama pictures the same height */
+.work-tiles { display: grid; grid-template-columns: 1.778fr 2.558fr; gap: 44px 20px; margin-bottom: 48px; }
+.work-tile { display: block; color: var(--color-text); }
+.work-tile-wide { grid-column: 1 / -1; }
+.work-picture { display: block; margin-bottom: 14px; overflow: hidden; border-radius: var(--radius); background: var(--color-dark); }
+.work-picture img { display: block; width: 100%; height: auto; transition: transform 0.7s ease; }
+.work-tile-wide img { aspect-ratio: 2 / 1; object-fit: cover; object-position: center 40%; }
+.work-tile:hover .work-picture img { transform: scale(1.03); }
+.work-panorama { display: grid; grid-template-columns: 482fr 480fr 486fr; }
+.work-tile .work-panorama img { transform: scale(1.025); }
+.work-tile strong { display: block; color: var(--color-cream); font-size: 1.3rem; font-stretch: 112%; }
+.work-tile:hover strong { color: var(--color-gold); }
+.home-work .hero-buttons { margin: 0; }
+
+/* Services, on paper like the About page */
+.home-services { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(36px, 6vw, 90px); padding: 96px 7%; background: var(--color-cream); color: #574439; }
+.home-services h2 { color: #2c1d16; }
+.home-services-picture { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1; background: #18110d; }
+.home-services-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-services-picture img + img { clip-path: inset(0 0 0 50%); }
+.home-services ul { margin: 0 0 30px; list-style: none; }
+.home-services li { padding: 13px 0; border-top: 1px solid #d3c3ae; }
+.home-services strong { display: block; color: #2c1d16; font-size: 1.12rem; }
+.home-services .btn { background: #2c1d16; border-color: #2c1d16; color: var(--color-cream); }
+.home-services .btn:hover { background: #a9431f; border-color: #a9431f; }
+.home-services .btn:focus-visible { outline-color: #a9431f; }
+
+/* Clients */
+.home-clients { padding: 88px 7%; }
+.home-clients ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 32px 0 20px; list-style: none; }
+.home-clients li { color: var(--color-cream); }
+.home-clients img { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: var(--radius); }
+
+@media (max-width: 700px) {
+  .home-work, .home-services, .home-clients { padding: 64px 6%; }
+  .work-tiles { grid-template-columns: 1fr; gap: 32px; }
+  .work-tile-wide img { aspect-ratio: 4 / 3; }
+  .home-services { grid-template-columns: 1fr; }
+  .home-services-picture { aspect-ratio: 16 / 10; }
+  .home-clients ul { grid-template-columns: repeat(6, 1fr); gap: 18px 12px; }
+  .home-clients li { grid-column: span 2; font-size: 0.85rem; }
+  .home-clients li:nth-child(n + 4) { grid-column: span 3; }
+}
